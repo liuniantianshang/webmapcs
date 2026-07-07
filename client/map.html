@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>福建省掩膜地图 - 仅显示福建区域</title>
+    <!-- 天地图4.0 API（替换为自己的密钥） -->
+    <script src="https://api.tianditu.gov.cn/api?v=4.0&tk=b817ded0ff87ddcd53fd3af021cc2a87"></script>
+    <link rel="stylesheet" href="css/map.css">
+</head>
+<body>
+    <div id="map-container"></div>
+    
+    <div class="monitor-stats">
+        <!-- 表头 -->
+        <div class="stats-header">
+            <div>排名</div>
+            <div>监测类型</div>
+            <div>数量</div>
+            <div>占比(%)</div>
+        </div>
+        <div class="stats-row">
+            <div><span class="crown bronze">1</span></div>
+            <!-- <div><span class="icon icon-angle"></span></div> -->
+            <div>沉降</div>
+            <div>0</div>
+            <div>0</div>
+        </div>
+        <div class="stats-row">
+            <div><span class="crown bronze">2</span></div>
+
+            <div>倾斜</div>
+            <div>0</div>
+            <div>0</div>
+        </div>
+        <div class="stats-row">
+            <div><span class="crown bronze">3</span></div>
+
+            <div>裂缝</div>
+            <div>0</div>
+            <div>0</div>
+        </div>
+        <div class="stats-row">
+            <div><span class="crown bronze">4</span></div>
+
+            <div>水平位移</div>
+            <div>0</div>
+            <div>0</div>
+        </div>
+        <div class="stats-row">
+            <div><span class="crown bronze">5</span></div>
+
+            <div>振动</div>
+            <div>0</div>
+            <div>0</div>
+        </div>
+        <div class="stats-row">
+            <div><span class="crown bronze">6</span></div>
+
+            <div>应力应变</div>
+            <div>0</div>
+            <div>0</div>
+    </div>
+
+    <div id="city-sidebar">
+        <h3>福建省市区</h3>
+        <!-- 城市列表 -->
+        <div id="city-list">
+            <button class="city-btn" data-city="fuzhou" data-lng="119.317020" data-lat="26.041980" data-zoom="10">福州市</button>
+            <button class="city-btn" data-city="xiamen" data-lng="118.081942" data-lat="24.566062" data-zoom="10">厦门市</button>
+            <button class="city-btn" data-city="zhangzhou" data-lng="117.644350" data-lat="24.507140" data-zoom="10">漳州市</button>
+            <button class="city-btn" data-city="quanzhou" data-lng="118.646774" data-lat="25.040609" data-zoom="10">泉州市</button>
+            <button class="city-btn" data-city="putian" data-lng="119.019284" data-lat="25.458039" data-zoom="10">莆田市</button>
+            <button class="city-btn" data-city="sanming" data-lng="117.392743" data-lat="26.585019" data-zoom="10">三明市</button>
+            <button class="city-btn" data-city="nanping" data-lng="118.081050" data-lat="27.362010" data-zoom="10">南平市</button>
+            <button class="city-btn" data-city="longyan" data-lng="117.01775" data-lat="25.715517" data-zoom="10">龙岩市</button>
+            <button class="city-btn" data-city="ningde" data-lng="119.594481" data-lat="27.056457" data-zoom="10">宁德市</button>
+        </div>
+
+        <!-- 福州地标 -->
+        <div id="fuzhou-landmarks" class="landmark-content">
+            <button id="back-btn">返回城市列表</button>
+            <h3>福州市地标</h3>
+            <button class="landmark-btn" data-lng="119.292880" data-lat="26.085680" data-zoom="17">三坊七巷</button>
+            <button class="landmark-btn" data-lng="119.304221" data-lat="26.052378" data-zoom="17">上下杭</button>
+            <button class="landmark-btn" data-lng="119.988323" data-lat="26.88956" data-zoom="17">西婵古寺</button>
+        </div>
+
+        <!-- 厦门地标 -->
+        <div id="xiamen-landmarks" class="landmark-content">
+            <button id="back-btn">返回城市列表</button>
+            <h3>厦门市地标</h3>
+            <button class="landmark-btn" data-lng="118.067582" data-lat="24.436147" data-zoom="15">鼓浪屿</button>
+            <button class="landmark-btn" data-lng="118.108277" data-lat="24.467896" data-zoom="15">南普陀寺</button>
+            <button class="landmark-btn" data-lng="118.146721" data-lat="24.500677" data-zoom="15">环岛路</button>
+        </div>
+
+        <!-- 其他城市地标（示例） -->
+        <div id="zhangzhou-landmarks" class="landmark-content">
+            <button id="back-btn">返回城市列表</button>
+            <h3>漳州市地标</h3>
+            <button class="landmark-btn" data-lng="117.640839" data-lat="24.567889" data-zoom="15">南靖土楼</button>
+            <button class="landmark-btn" data-lng="118.596092" data-lat="24.517639" data-zoom="15">云洞岩</button>
+        </div>
+
+        <!-- 其他城市地标可按相同格式扩展 -->
+    </div>
+    
+    <div id="popup">
+        <div class="popup-title" id="popup-title"></div>
+        <div class="popup-item" id="popup-value"></div>
+        <div class="popup-item" id="popup-status"></div>
+        <div class="popup-item" id="popup-desc"></div>
+    </div>
+
+    <!-- 添加标签按钮 -->
+    <button id="addLabelBtn" title="添加地图标签">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;vertical-align:middle;">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+            <line x1="12" y1="3" x2="12" y2="1"/>
+            <line x1="12" y1="21" x2="12" y2="19"/>
+        </svg>
+        添加标签
+    </button>
+
+    <!-- 添加标签弹窗 -->
+    <div id="addLabelOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);z-index:8000;display:none;align-items:center;justify-content:center;">
+        <div id="addLabelModal" style="background:rgba(15,23,42,0.98);border:1px solid rgba(59,130,246,0.3);border-radius:14px;padding:28px;width:480px;max-width:95vw;box-shadow:0 24px 60px rgba(0,0,0,0.6);">
+            <h3 style="font-size:17px;font-weight:600;color:#e0e7ff;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid rgba(59,130,246,0.15);">&#128205; 添加地图标签</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+                <div>
+                    <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:5px;">标签级别</label>
+                    <select id="lbLevel" style="width:100%;padding:8px 10px;background:rgba(15,23,42,0.7);border:1px solid rgba(59,130,246,0.25);border-radius:7px;color:#e0e7ff;font-size:14px;outline:none;">
+                        <option value="city">市级</option>
+                        <option value="county">县级</option>
+                        <option value="building">建筑级</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:5px;">标签名称</label>
+                    <input type="text" id="lbName" placeholder="请输入名称" style="width:100%;padding:8px 10px;background:rgba(15,23,42,0.7);border:1px solid rgba(59,130,246,0.25);border-radius:7px;color:#e0e7ff;font-size:14px;outline:none;box-sizing:border-box;" />
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+                <div>
+                    <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:5px;">纬度</label>
+                    <input type="number" id="lbLat" placeholder="如 26.0745" step="0.0001" style="width:100%;padding:8px 10px;background:rgba(15,23,42,0.7);border:1px solid rgba(59,130,246,0.25);border-radius:7px;color:#e0e7ff;font-size:14px;outline:none;box-sizing:border-box;" />
+                </div>
+                <div>
+                    <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:5px;">经度</label>
+                    <input type="number" id="lbLng" placeholder="如 119.2965" step="0.0001" style="width:100%;padding:8px 10px;background:rgba(15,23,42,0.7);border:1px solid rgba(59,130,246,0.25);border-radius:7px;color:#e0e7ff;font-size:14px;outline:none;box-sizing:border-box;" />
+                </div>
+            </div>
+            <div style="margin-bottom:14px;">
+                <button id="lbPickBtn" style="padding:6px 14px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:6px;color:#fbbf24;font-size:12px;cursor:pointer;">&#128205; 在地图上点击选择坐标</button>
+                <div id="lbPickTip" style="display:none;font-size:12px;color:#f59e0b;margin-top:5px;">请在地图上点击选择位置</div>
+            </div>
+            <div style="margin-bottom:14px;">
+                <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:5px;">父标签（可选）</label>
+                <select id="lbParent" style="width:100%;padding:8px 10px;background:rgba(15,23,42,0.7);border:1px solid rgba(59,130,246,0.25);border-radius:7px;color:#e0e7ff;font-size:14px;outline:none;">
+                    <option value="">无（顶级标签）</option>
+                </select>
+            </div>
+            <div id="lbBuildingInfoWrap" style="display:none;margin-bottom:14px;">
+                <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:5px;">建筑信息</label>
+                <textarea id="lbBuildingInfo" placeholder="建筑名称、地址、用途等" style="width:100%;padding:8px 10px;background:rgba(15,23,42,0.7);border:1px solid rgba(59,130,246,0.25);border-radius:7px;color:#e0e7ff;font-size:14px;outline:none;resize:vertical;min-height:70px;box-sizing:border-box;"></textarea>
+            </div>
+            <div id="lbBuildingUrlWrap" style="display:none;margin-bottom:14px;">
+                <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:5px;">跳转网页 URL（可选）</label>
+                <input type="text" id="lbBuildingUrl" placeholder="https://example.com/detail" style="width:100%;padding:8px 10px;background:rgba(15,23,42,0.7);border:1px solid rgba(59,130,246,0.25);border-radius:7px;color:#e0e7ff;font-size:14px;outline:none;box-sizing:border-box;" />
+            </div>
+            <div style="margin-bottom:14px;">
+                <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:5px;">备注（可选）</label>
+                <textarea id="lbRemark" placeholder="输入备注" style="width:100%;padding:8px 10px;background:rgba(15,23,42,0.7);border:1px solid rgba(59,130,246,0.25);border-radius:7px;color:#e0e7ff;font-size:14px;outline:none;resize:vertical;min-height:60px;box-sizing:border-box;"></textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:14px;border-top:1px solid rgba(59,130,246,0.1);">
+                <button id="lbCancelBtn" style="padding:8px 18px;border-radius:7px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);color:#94a3b8;font-size:14px;cursor:pointer;">取消</button>
+                <button id="lbConfirmBtn" style="padding:8px 18px;border-radius:7px;background:linear-gradient(135deg,#3b82f6,#2563eb);border:none;color:#fff;font-size:14px;cursor:pointer;font-weight:500;">确认添加</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 标签 Tooltip -->
+    <div id="labelTooltip" style="display:none;position:fixed;z-index:7000;background:rgba(15,23,42,0.95);border:1px solid rgba(59,130,246,0.3);border-radius:8px;padding:10px 14px;max-width:260px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.5);">
+        <div id="labelTooltipTitle" style="font-size:14px;font-weight:600;color:#e0e7ff;margin-bottom:4px;"></div>
+        <div id="labelTooltipContent" style="font-size:12px;color:#94a3b8;line-height:1.6;"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>

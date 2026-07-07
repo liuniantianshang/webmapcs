@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>福建省监测系统 - 管理后台</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-navbar">
+        <div class="navbar-left">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <span>福建省监测系统</span>
+            </div>
+            
+            <nav class="top-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    首页
+                </a>
+                <a href="map.html" class="menu-item">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                        <line x1="8" y1="2" x2="8" y2="18"></line>
+                        <line x1="16" y1="6" x2="16" y2="22"></line>
+                    </svg>
+                    数据地图
+                </a>
+            </nav>
+        </div>
+        
+        <div class="navbar-right">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="user-details">
+                    <span class="user-name" id="headerUserName">加载中...</span>
+                    <span class="user-role" id="headerUserRole">用户</span>
+                </div>
+                <div class="user-dropdown">
+                    <button class="dropdown-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            个人资料
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m-6 0l-4.2 4.2"></path>
+                            </svg>
+                            系统设置
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutButton">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            退出登录
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 左侧导航栏 -->
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+                <a href="#home" class="sidebar-item active" data-page="home">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span>首页</span>
+                </a>
+                
+                <a href="#devices" class="sidebar-item" data-page="devices">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                    <span>设备管理</span>
+                </a>
+                
+                <a href="#monitoring" class="sidebar-item" data-page="monitoring">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <span>监测数据</span>
+                </a>
+                
+                <a href="#reports" class="sidebar-item" data-page="reports">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span>报表统计</span>
+                </a>
+                
+                <div class="sidebar-divider"></div>
+                
+                <a href="#settings" class="sidebar-item" data-page="settings">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m-6 0l-4.2 4.2"></path>
+                    </svg>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- 内容区域 -->
+        <main class="content-area">
+            <!-- 首页内容 -->
+            <div id="homePage" class="page-content active">
+                <div class="page-header">
+                    <h1>欢迎回来</h1>
+                    <p>福建省监测系统管理后台</p>
+                </div>
+                
+                <!-- 用户信息卡片 -->
+                <div class="info-cards">
+                    <div class="info-card user-card">
+                        <div class="card-header">
+                            <h3>用户信息</h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="user-profile">
+                                <div class="profile-avatar">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <div class="profile-info">
+                                    <div class="info-row">
+                                        <span class="label">用户名：</span>
+                                        <span class="value" id="userName">加载中...</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">角色：</span>
+                                        <span class="value" id="userRole">加载中...</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">邮箱：</span>
+                                        <span class="value" id="userEmail">加载中...</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">部门：</span>
+                                        <span class="value" id="userDepartment">加载中...</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">最后登录：</span>
+                                        <span class="value" id="lastLogin">加载中...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 系统统计卡片 -->
+                    <div class="info-card stats-card">
+                        <div class="card-header">
+                            <h3>系统统计</h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="12" y1="20" x2="12" y2="10"></line>
+                                <line x1="18" y1="20" x2="18" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="16"></line>
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="totalDevices">0</div>
+                                    <div class="stat-label">设备总数</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="onlineDevices">0</div>
+                                    <div class="stat-label">在线设备</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="alertCount">0</div>
+                                    <div class="stat-label">告警数量</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="dataPoints">0</div>
+                                    <div class="stat-label">数据点位</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 快速操作 -->
+                <div class="quick-actions">
+                    <h3>快速操作</h3>
+                    <div class="action-buttons">
+                        <a href="map.html" class="action-button">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                                <line x1="8" y1="2" x2="8" y2="18"></line>
+                                <line x1="16" y1="6" x2="16" y2="22"></line>
+                            </svg>
+                            <span>查看地图</span>
+                        </a>
+                        <a href="#devices" class="action-button" data-page="devices">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                            <span>设备管理</span>
+                        </a>
+                        <a href="#monitoring" class="action-button" data-page="monitoring">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                            <span>监测数据</span>
+                        </a>
+                        <a href="#reports" class="action-button" data-page="reports">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                            <span>生成报表</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 设备管理页面 -->
+            <div id="devicesPage" class="page-content">
+                <div class="page-header">
+                    <h1>设备管理</h1>
+                    <p>管理和监控所有监测设备</p>
+                </div>
+                <div class="jiankong-content">
+                    <!-- 顶部工具栏 -->
+                    <div class="toolbar">
+                        <input type="text" id="filterCode" placeholder="设备编号" />
+                        <input type="text" id="filterName" placeholder="设备名称" />
+                        <input type="text" id="filterPoint" placeholder="监测点名称" />
+                        <select id="filterStatus">
+                            <option value="">请选择设备状态</option>
+                            <option value="正常">正常</option>
+                            <option value="预警">预警</option>
+                        </select>
+                        <button class="btn btn-primary" id="btnSearch">查询</button>
+                        <button class="btn btn-default" id="btnReset">重置</button>
+                    </div>
+                    <!-- 数据状态栏 -->
+                    <div class="device-status-bar">
+                        <span id="deviceCount">共 0 条记录</span>
+                        <div class="refresh-indicator" id="refreshIndicator">
+                            <div class="refresh-dot"></div>
+                            <span id="refreshText">30s 后自动刷新</span>
+                        </div>
+                    </div>
+                    <!-- 表格区域 -->
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>设备编号</th>
+                                    <th>设备SN</th>
+                                    <th>设备名称</th>
+                                    <th>设备类型</th>
+                                    <th>预警状态</th>
+                                    <th>主监测点</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deviceTableBody">
+                                <tr class="no-data-row"><td colspan="7">加载中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 监测数据页面（预留） -->
+            <div id="monitoringPage" class="page-content">
+                <div class="page-header">
+                    <h1>监测数据</h1>
+                    <p>查看实时监测数据和历史记录</p>
+                </div>
+                <div class="placeholder-content">
+                    <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <h2>监测数据功能</h2>
+                    <p>此页面预留</p>
+                    <!-- <p class="hint">您可以在这里添加数据图表、数据导出、数据分析等功能</p> -->
+                </div>
+            </div>
+            
+            <!-- 报表统计页面（预留） -->
+            <div id="reportsPage" class="page-content">
+                <div class="page-header">
+                    <h1>报表统计</h1>
+                    <p>生成和查看各类统计报表</p>
+                </div>
+                <div class="placeholder-content">
+                    <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    <h2>报表统计功能</h2>
+                    <p>此页面预留</p>
+                    <!-- <p class="hint">您可以在这里添加报表生成、数据导出、图表展示等功能</p> -->
+                </div>
+            </div>
+            
+            <!-- 系统设置页面（预留） -->
+            <div id="settingsPage" class="page-content">
+                <div class="page-header">
+                    <h1>系统设置</h1>
+                    <p>配置系统参数和偏好设置</p>
+                </div>
+                <div class="placeholder-content">
+                    <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m-6 0l-4.2 4.2"></path>
+                    </svg>
+                    <h2>系统设置功能</h2>
+                    <p>此页面预留</p>
+                    <!-- <p class="hint">您可以在这里添加用户管理、权限配置、系统参数等功能</p> -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Chart.js 本地文件 -->
+    <script src="vendor/chart.umd.min.js"></script>
+
+    <!-- 监测数据弹窗（参考截图样式）-->
+    <div class="monitor-modal-overlay" id="chartModalOverlay">
+        <div class="monitor-modal">
+            <!-- 顶部标题栏 -->
+            <div class="monitor-modal-topbar">
+                <div class="monitor-modal-badges">
+                    <span class="badge badge-normal" id="mmBadgeStatus">正常</span>
+                    <span class="badge badge-online" id="mmBadgeOnline">在线</span>
+                    <span class="monitor-modal-device-info" id="mmDeviceInfo">设备编号 | 设备名称 | 监测点</span>
+                </div>
+                <button class="monitor-modal-close" id="chartModalClose">&times;</button>
+            </div>
+            <!-- 日期选择栏 -->
+            <div class="monitor-modal-datebar">
+                <input type="date" id="mmStartDate" class="mm-date-input" />
+                <span class="mm-date-arrow">→</span>
+                <input type="date" id="mmEndDate" class="mm-date-input" />
+                <button class="mm-date-btn" id="mmDateApply">查询</button>
+            </div>
+            <!-- 主体区域 -->
+            <div class="monitor-modal-body">
+                <!-- 左侧：统计周期 + 监测类型树 -->
+                <div class="monitor-modal-left">
+                    <div class="mm-section-label">统计周期</div>
+                    <select class="mm-cycle-select" id="mmCycle">
+                        <option value="actual">原始值</option>
+                        <option value="day">日均值</option>
+                    </select>
+                    <div class="mm-section-label" style="margin-top:16px;">监测类型</div>
+                    <div class="mm-type-tree" id="mmTypeTree"></div>
+                </div>
+                <!-- 中间：图表 -->
+                <div class="monitor-modal-chart">
+                    <div class="mm-chart-toolbar">
+                        <span class="mm-chart-loading" id="mmChartLoading" style="display:none;">加载中...</span>
+                    </div>
+                    <div class="mm-chart-wrap">
+                        <canvas id="settlementChart"></canvas>
+                    </div>
+                </div>
+                <!-- 右侧：最新数据 -->
+                <div class="monitor-modal-right">
+                    <div class="mm-section-label">最新数据</div>
+                    <div class="mm-latest-list" id="mmLatestList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 地图添加标签弹窗 -->
+    <div class="add-label-modal-overlay" id="addLabelModalOverlay">
+        <div class="add-label-modal">
+            <h3>添加地图标签</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>标签级别</label>
+                    <select id="labelLevel">
+                        <option value="city">市级</option>
+                        <option value="county">县级</option>
+                        <option value="building">建筑级</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>标签名称</label>
+                    <input type="text" id="labelName" placeholder="请输入标签名称" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>纬度</label>
+                    <input type="number" id="labelLat" placeholder="如 26.0745" step="0.0001" />
+                </div>
+                <div class="form-group">
+                    <label>经度</label>
+                    <input type="number" id="labelLng" placeholder="如 119.2965" step="0.0001" />
+                </div>
+            </div>
+            <div class="form-group">
+                <button class="pick-coord-btn" id="pickCoordBtn">📍 在地图上点击选择坐标</button>
+                <div class="coord-pick-tip" id="coordPickTip">请在地图上点击选择位置，坐标将自动填入</div>
+            </div>
+            <div class="form-group" id="parentLabelGroup">
+                <label>父标签（可选）</label>
+                <select id="parentLabel">
+                    <option value="">无父标签（顶级）</option>
+                </select>
+            </div>
+            <div class="form-group" id="buildingInfoGroup" style="display:none">
+                <label>建筑信息</label>
+                <textarea id="buildingInfo" placeholder="建筑名称、地址、用途等信息"></textarea>
+            </div>
+            <div class="form-group" id="buildingUrlGroup" style="display:none">
+                <label>跳转网页 URL（可选）</label>
+                <input type="text" id="buildingUrl" placeholder="https://example.com/building-detail" />
+            </div>
+            <div class="form-group">
+                <label>备注（可选）</label>
+                <textarea id="labelRemark" placeholder="输入备注信息"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" id="addLabelCancel">取消</button>
+                <button class="btn btn-confirm" id="addLabelConfirm">确认添加</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
