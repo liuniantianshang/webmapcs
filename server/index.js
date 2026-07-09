@@ -597,7 +597,13 @@ app.get('/api/devices/:deviceCode/monitor-data', async (req, res) => {
  * 标签存储（内存，重启后清空；实际应使用数据库）
  * 标签结构：{ id, level, name, lat, lng, parentId, buildingInfo, buildingUrl, remark, createdAt }
  */
-let labelStore = [];
+let labelStore = [{ id: 'lb_1', level: 'city', name: '福州', lat: 26.05, lng: 119.3, parentId: null, buildingInfo: '', buildingUrl: '', remark: '', createdAt: new Date().toISOString() },
+{ id: 'lb_2', level: 'county', name: '鼓楼区', lat: 26.08, lng: 119.3, parentId: 'lb_1', buildingInfo: '', buildingUrl: '', remark: '', createdAt: new Date().toISOString() },
+{ id: 'lb_3', level: 'building', name: '三坊七巷', lat: 26.085680, lng: 119.292880, parentId: 'lb_2', buildingInfo: '历史文化街区', buildingUrl: 'https://zh.wikipedia.org/wiki/%E4%B8%89%E5%9D%8A%E4%B8%83%E5%B7%B7', remark: '', createdAt: new Date().toISOString() },
+{ id: 'lb_4', level: 'county', name: '台江区', lat: 26.06, lng: 119.3, parentId: 'lb_1', buildingInfo: '', remark: '', createdAt: new Date().toISOString() },
+{ id: 'lb_5', level: 'building', name: '上下杭', lat: 26.052378, lng: 119.304221, parentId: 'lb_2', buildingInfo: '历史文化街区', buildingUrl: 'https://zh.wikipedia.org/wiki/%E4%B8%89%E5%9D%8A%E4%B8%83%E5%B7%B7', remark: '', createdAt: new Date().toISOString() },
+{ id: 'lb_6', level: 'building', name: '台江区市政府', lat: 26.06, lng: 119.3, parentId: 'lb_4', buildingInfo: '历史文化街区', buildingUrl: 'https://zh.wikipedia.org/wiki/%E4%B8%89%E5%9D%8A%E4%B8%83%E5%B7%B7', remark: '', createdAt: new Date().toISOString() },
+];
 
 /**
  * GET /api/labels
@@ -624,10 +630,17 @@ app.post('/api/labels', (req, res) => {
   if (!['city','county','building'].includes(level)) {
     return res.status(400).json({ success: false, message: 'level 必须为 city/county/building' });
   }
+
+  const latValue = parseFloat(lat);
+  const lngValue = parseFloat(lng);
+  if (Number.isNaN(latValue) || Number.isNaN(lngValue) || latValue < -90 || latValue > 90 || lngValue < -180 || lngValue > 180) {
+    return res.status(400).json({ success: false, message: 'lat/lng 超出合法范围' });
+  }
+
   const label = {
     id: 'lb_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
     level, name,
-    lat: parseFloat(lat), lng: parseFloat(lng),
+    lat: latValue, lng: lngValue,
     parentId: parentId || null,
     buildingInfo: buildingInfo || '',
     buildingUrl: buildingUrl || '',
@@ -645,8 +658,25 @@ app.post('/api/labels', (req, res) => {
 app.put('/api/labels/:id', (req, res) => {
   const idx = labelStore.findIndex(l => l.id === req.params.id);
   if (idx === -1) return res.status(404).json({ success: false, message: '标签不存在' });
-  const allowed = ['name','lat','lng','parentId','buildingInfo','buildingUrl','remark'];
+  const allowed = ['name','parentId','buildingInfo','buildingUrl','remark'];
   allowed.forEach(k => { if (req.body[k] !== undefined) labelStore[idx][k] = req.body[k]; });
+
+  if (req.body.lat !== undefined) {
+    const latValue = parseFloat(req.body.lat);
+    if (Number.isNaN(latValue) || latValue < -90 || latValue > 90) {
+      return res.status(400).json({ success: false, message: 'lat 超出合法范围' });
+    }
+    labelStore[idx].lat = latValue;
+  }
+
+  if (req.body.lng !== undefined) {
+    const lngValue = parseFloat(req.body.lng);
+    if (Number.isNaN(lngValue) || lngValue < -180 || lngValue > 180) {
+      return res.status(400).json({ success: false, message: 'lng 超出合法范围' });
+    }
+    labelStore[idx].lng = lngValue;
+  }
+
   res.json({ success: true, label: labelStore[idx] });
 });
 

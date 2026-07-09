@@ -779,24 +779,17 @@ window.onload = function() {
     }
     
     function moveMap(lng, lat, zoom) {
-    // 检查地图实例是否存在（天地图实例）
-    if (window.map && typeof window.map.panTo === 'function') {
-        // 1. 创建天地图经纬度对象
-        console.log('移动到：', lng, lat, zoom);
-        const targetLngLat = new T.LngLat(lng, lat);
-        console.log(targetLngLat)
-
-        window.map.panTo(targetLngLat);
-
-        window.map.setZoom(zoom);       // 设置缩放级别（天地图支持此方法）
-        
-    } else {
-        console.warn('地图实例未初始化或初始化失败，请检查：');
-        console.warn('1. 是否正确引入天地图JS API');
-        console.warn('2. initMaskMap是否执行成功');
-        console.warn('3. 天地图密钥是否有效');
+        if (window.map && typeof window.map.centerAndZoom === 'function') {
+            const targetLngLat = new T.LngLat(lng, lat);
+            const targetZoom = Number.isFinite(parseInt(zoom, 10)) ? parseInt(zoom, 10) : 10;
+            window.map.centerAndZoom(targetLngLat, targetZoom);
+        } else {
+            console.warn('地图实例未初始化或初始化失败，请检查：');
+            console.warn('1. 是否正确引入天地图JS API');
+            console.warn('2. initMaskMap是否执行成功');
+            console.warn('3. 天地图密钥是否有效');
+        }
     }
-}
 };
 
 // ============================================================
@@ -899,6 +892,44 @@ function createLabelIcon(label) {
  */
 function getChildren(parentId) {
     return labelStore.filter(l => l.parentId === parentId);
+}
+
+function zoomToShowLabels(labels, targetLevel = null) {
+    if (!window.map || !labels || labels.length === 0) return;
+
+    const lngs = labels.map(l => l.lng);
+    const lats = labels.map(l => l.lat);
+    const minLng = Math.min(...lngs);
+    const maxLng = Math.max(...lngs);
+    const minLat = Math.min(...lats);
+    const maxLat = Math.max(...lats);
+
+    const centerLng = (minLng + maxLng) / 2;
+    const centerLat = (minLat + maxLat) / 2;
+
+    const levelZoomMap = {
+        city: 9,
+        county: 11,
+        building: 14
+    };
+
+    if (targetLevel && levelZoomMap[targetLevel] !== undefined) {
+        window.map.centerAndZoom(new T.LngLat(centerLng, centerLat), levelZoomMap[targetLevel]);
+        return;
+    }
+
+    const size = window.map.getSize ? window.map.getSize() : { width: 900, height: 600 };
+    const width = size.width || 900;
+    const height = size.height || 600;
+    const spanLng = Math.max(maxLng - minLng, 0.001);
+    const spanLat = Math.max(maxLat - minLat, 0.001);
+
+    const zoomByLng = Math.log2((360 * (width / 256)) / (spanLng * 1.2));
+    const zoomByLat = Math.log2((180 * (height / 256)) / (spanLat * 1.2));
+    let targetZoom = Math.floor(Math.min(zoomByLng, zoomByLat)) - 1;
+    targetZoom = Math.max(8, Math.min(16, targetZoom));
+
+    window.map.centerAndZoom(new T.LngLat(centerLng, centerLat), targetZoom);
 }
 
 /**
@@ -1026,40 +1057,16 @@ function onLabelClick(label) {
             }
         }
     } else {
-        // 市/县级：缩放到所有子标签的范围
         const children = getChildren(label.id);
         if (children.length === 0) {
-            // 无子标签，缩放到自身
-            const zoom = label.level === 'city' ? 11 : 14;
+            const zoom = label.level === 'city' ? 9 : 13;
             window.map.panTo(new T.LngLat(label.lng, label.lat));
             window.map.setZoom(zoom);
             return;
         }
 
-        // 计算所有子标签的边界框
-        const lngs = children.map(c => c.lng);
-        const lats = children.map(c => c.lat);
-        const minLng = Math.min(...lngs);
-        const maxLng = Math.max(...lngs);
-        const minLat = Math.min(...lats);
-        const maxLat = Math.max(...lats);
-
-        // 天地图 API 没有 fitBounds，改用手动计算中心点 + 缩放级别
-        const centerLng = (minLng + maxLng) / 2;
-        const centerLat = (minLat + maxLat) / 2;
-
-        // 根据子标签的经纬度跨度估算合适的缩放级别
-        // 公式：zoom ≈ log2(360 / spanLng) 或 log2(180 / spanLat)，取较小值保证全部可见
-        const spanLng = (maxLng - minLng) || 0.01;
-        const spanLat = (maxLat - minLat) || 0.01;
-        const zoomByLng = Math.log2(360 / spanLng);
-        const zoomByLat = Math.log2(180 / spanLat);
-        // 减 1 留出边距，限制在 6-16 之间
-        let zoom = Math.floor(Math.min(zoomByLng, zoomByLat)) - 1;
-        zoom = Math.max(6, Math.min(zoom, 16));
-
-        window.map.panTo(new T.LngLat(centerLng, centerLat));
-        window.map.setZoom(zoom);
+        const targetLevel = label.level === 'city' ? 'county' : label.level === 'county' ? 'building' : null;
+        zoomToShowLabels(children, targetLevel);
     }
 }
 
