@@ -599,7 +599,7 @@ app.get('/api/devices/:deviceCode/monitor-data', async (req, res) => {
  */
 let labelStore = [{ id: 'lb_1', level: 'city', name: '福州', lat: 26.05, lng: 119.3, parentId: null, buildingInfo: '', buildingUrl: '', remark: '', createdAt: new Date().toISOString() },
 { id: 'lb_2', level: 'county', name: '鼓楼区', lat: 26.08, lng: 119.3, parentId: 'lb_1', buildingInfo: '', buildingUrl: '', remark: '', createdAt: new Date().toISOString() },
-{ id: 'lb_3', level: 'building', name: '三坊七巷', lat: 26.085680, lng: 119.292880, parentId: 'lb_2', buildingInfo: '历史文化街区', buildingUrl: '116.62.136.205:4000', remark: '', createdAt: new Date().toISOString() },
+{ id: 'lb_3', level: 'building', name: '三坊七巷', lat: 26.085680, lng: 119.292880, parentId: 'lb_2', buildingInfo: '历史文化街区', buildingUrl: 'http://116.62.136.205:4000', remark: '', createdAt: new Date().toISOString() },
 { id: 'lb_4', level: 'county', name: '台江区', lat: 26.06, lng: 119.3, parentId: 'lb_1', buildingInfo: '', remark: '', createdAt: new Date().toISOString() },
 { id: 'lb_5', level: 'building', name: '上下杭', lat: 26.052378, lng: 119.304221, parentId: 'lb_2', buildingInfo: '历史文化街区', buildingUrl: 'https://zh.wikipedia.org/wiki/%E4%B8%89%E5%9D%8A%E4%B8%83%E5%B7%B7', remark: '', createdAt: new Date().toISOString() },
 { id: 'lb_6', level: 'building', name: '台江区市政府', lat: 26.06, lng: 119.3, parentId: 'lb_4', buildingInfo: '历史文化街区', buildingUrl: 'https://zh.wikipedia.org/wiki/%E4%B8%89%E5%9D%8A%E4%B8%83%E5%B7%B7', remark: '', createdAt: new Date().toISOString() },
